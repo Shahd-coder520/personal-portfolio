@@ -18,3 +18,8 @@ To run this project on your local machine:
 1. Clone the repository:
    ```bash
    git clone https://github.com/Shahd-coder520/personal-portfolio.git
+2. Navigate to the project directory:
+   ```bash
+   cd my-app
+3. npm install
+4. npm run dev       
