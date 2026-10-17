@@ -1,9 +1,9 @@
 "use client";
 import React from 'react';
 import { motion, Variants } from 'framer-motion';
+import Image from 'next/image';
 
 const Portfolio: React.FC = () => {
-  // The projects array contains details of each project, including title, category, description, tech stack, and a link.
   const projects = [
     {
       id: 1,
@@ -11,35 +11,31 @@ const Portfolio: React.FC = () => {
       category: "تطبيق موبايل",
       description: "تطبيق متكامل لتحرير مقاطع الفيديو يوفر أدوات قص، دمج، وإضافة تأثيرات بصرية، تم تطويره بتركيز عالي على الأداء وتجربة المستخدم.",
       techStack: ["Flutter", "Video Processing", "UI/UX"],
-      link: "#"
+      image: "/imgs/video-editor.jpg", 
+      link: "https://github.com/Shahd-coder520/video-editor-app"
     },
+
     {
       id: 2,
-      title: "نظام المنيو الذكي",
-      category: "تطبيق ويب / موبايل",
-      description: "حل رقمي للمطاعم يتيح تصفح القوائم التفاعلية والطلب المباشر، مصمم ليكون سريع الاستجابة ويوفر تجربة طلب سلسة للعملاء.",
-      techStack: ["React.js", "Tailwind CSS", "State Management"],
-      link: "#"
+      title: "دليل السويداء (Suwayda Guide)",
+      category: "تطوير ويب",
+      description: "موقع ويب شامل يهدف إلى تقديم دليل متكامل عن الخدمات والمعالم في محافظة السويداء، يتميز بواجهة مستخدم عصرية وتجربة تصفح سلسة وسريعة.",
+      techStack: ["React.js", "Tailwind CSS", "UI/UX"], 
+      image: "/imgs/suwayda-guide.png",
+      link: "https://github.com/Shahd-coder520/suwayda-guide" 
     },
+
     {
       id: 3,
       title: "موقع شركة Nova Tech",
       category: "تطوير ويب",
       description: "منصة ويب رسمية للشركة تم بناؤها من الصفر، تعكس الهوية المؤسسية وتقدم سرعة تصفح عالية مع واجهة مستخدم عصرية ومريحة.",
       techStack: ["Next.js", "Responsive Design", "Frontend"],
-      link: "#"
+      image: "/imgs/nova-website.png",
+      link: "https://github.com/Shahd-coder520/nova-tech-website"
     },
-    {
-      id: 4,
-      title: "بنية شبكات وإدارة مخاطر",
-      category: "شبكات وأمن سيبراني",
-      description: "مشاريع متقدمة تشمل إعداد VLANs، إدارة حزم البيانات (Bandwidth)، وتطبيق استراتيجيات إدارة المخاطر لضمان بيئة شبكية آمنة ومستقرة.",
-      techStack: ["Network Design", "Risk Management", "Cybersecurity"],
-      link: "#"
-    }
   ];
 
-  // Projects container animation settings
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -60,12 +56,10 @@ const Portfolio: React.FC = () => {
   return (
     <section id="portfolio" className="py-24 bg-[#030712] relative overflow-hidden font-sans" dir="rtl">
       
-      {/* Background Blur */}
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-700/10 rounded-full blur-[150px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
         
-        {/* Section Title */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
           <div>
             <motion.span 
@@ -100,7 +94,6 @@ const Portfolio: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Projects Grid */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
@@ -114,16 +107,17 @@ const Portfolio: React.FC = () => {
               variants={cardVariants}
               className="bg-[#0a0f1c]/50 backdrop-blur-sm border border-slate-800/80 rounded-3xl overflow-hidden group hover:border-slate-600 transition-all duration-500 flex flex-col"
             >
-              {/* Project Image */}
-              <div className="relative h-60 w-full bg-slate-800 overflow-hidden">
+              {/* قسم الصورة المستبدل */}
+              <div className="relative h-64 w-full bg-slate-900 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10 opacity-60"></div>
                 
-                {/* Zoom Effect on Hover */}
-                <div className="w-full h-full flex items-center justify-center text-slate-500 bg-slate-900 group-hover:scale-105 transition-transform duration-700">
-                  [مكان صورة المشروع - {project.title}]
-                </div>
+                <Image 
+                  src={project.image} 
+                  alt={project.title}
+                  fill
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                />
                 
-                {/* Badge */}
                 <div className="absolute top-4 right-4 z-20">
                   <span className="px-4 py-1.5 bg-[#030712]/80 backdrop-blur-md border border-slate-700/50 text-cyan-300 text-xs font-medium rounded-full">
                     {project.category}
@@ -131,7 +125,6 @@ const Portfolio: React.FC = () => {
                 </div>
               </div>
 
-              {/* Project Details */}
               <div className="p-8 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors duration-300">
@@ -143,7 +136,6 @@ const Portfolio: React.FC = () => {
                 </div>
                 
                 <div>
-                  {/* Tech Stack */}
                   <div className="flex flex-wrap gap-2 mb-6">
                     {project.techStack.map((tech, index) => (
                       <span key={index} className="text-xs font-medium text-slate-300 bg-slate-800/50 px-3 py-1 rounded-md border border-slate-700/30">
@@ -152,8 +144,8 @@ const Portfolio: React.FC = () => {
                     ))}
                   </div>
                   
-                  {/* Details Link */}
-                  <a href={project.link} className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-cyan-400 transition-colors">
+                  {/* زر عرض التفاصيل الأصلي مع إضافة target="_blank" */}
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-cyan-400 transition-colors">
                     عرض التفاصيل
                     <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                   </a>
@@ -163,7 +155,6 @@ const Portfolio: React.FC = () => {
           ))}
         </motion.div>
 
-        {/* Mobile View Button */}
         <div className="mt-12 text-center md:hidden">
            <a href="#" className="inline-flex items-center gap-2 text-slate-300 hover:text-cyan-400 transition-colors font-medium">
               مشاهدة كل الأعمال
