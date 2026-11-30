@@ -34,6 +34,15 @@ const Portfolio: React.FC = () => {
       image: "/imgs/nova-website.png",
       link: "https://github.com/Shahd-coder520/nova-tech-website"
     },
+    {
+      id: 4,
+      title: "منصة عطاء للتبرع الإلكتروني (Ataa)",
+      category: "تطوير ويب",
+      description: "منصة تبرعات إلكترونية تفاعلية مصممة لبناء الثقة، تتضمن فلترة الحملات، محاكاة بوابة دفع (Visa/PayPal) من 3 خطوات، إيصالاً فورياً، وتحديثاً لحظياً للأرصدة.",
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      image: "/imgs/ataa.png",
+      link: "https://github.com/Shahd-coder520/ataa-donations" // أو استبدليه برابط Vercel اللايف
+    },
   ];
 
   const containerVariants: Variants = {
