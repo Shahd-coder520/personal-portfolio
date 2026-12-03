@@ -1,66 +1,43 @@
 "use client";
-import React from 'react';
-import { motion, Variants } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 
+interface Project {
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  techStack: string[];
+  image: string;
+  github_link: string;
+  live_link?: string | null;
+}
+
 const Portfolio: React.FC = () => {
-  const projects = [
-    {
-      id: 1,
-      title: "تطبيق تعديل الفيديو",
-      category: "تطبيق موبايل",
-      description: "تطبيق متكامل لتحرير مقاطع الفيديو يوفر أدوات قص، دمج، وإضافة تأثيرات بصرية، تم تطويره بتركيز عالي على الأداء وتجربة المستخدم.",
-      techStack: ["Flutter", "Video Processing", "UI/UX"],
-      image: "/imgs/video-editor.jpg", 
-      link: "https://github.com/Shahd-coder520/video-editor-app"
-    },
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-    {
-      id: 2,
-      title: "دليل السويداء (Suwayda Guide)",
-      category: "تطوير ويب",
-      description: "موقع ويب شامل يهدف إلى تقديم دليل متكامل عن الخدمات والمعالم في محافظة السويداء، يتميز بواجهة مستخدم عصرية وتجربة تصفح سلسة وسريعة.",
-      techStack: ["React.js", "Tailwind CSS", "UI/UX"], 
-      image: "/imgs/suwayda-guide.png",
-      link: "https://github.com/Shahd-coder520/suwayda-guide" 
-    },
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+        const res = await fetch(`${apiUrl}/api/projects/`);
+        if (!res.ok) {
+          throw new Error("فشل الاتصال بالسيرفر");
+        }
+        const data: Project[] = await res.json();
+        setProjects(data);
+      } catch {
+        setError("تعذر تحميل المشاريع حالياً. تأكد من تشغيل سيرفر الباك إند.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-    {
-      id: 3,
-      title: "موقع شركة Nova Tech",
-      category: "تطوير ويب",
-      description: "منصة ويب رسمية للشركة تم بناؤها من الصفر، تعكس الهوية المؤسسية وتقدم سرعة تصفح عالية مع واجهة مستخدم عصرية ومريحة.",
-      techStack: ["Next.js", "Responsive Design", "Frontend"],
-      image: "/imgs/nova-website.png",
-      link: "https://github.com/Shahd-coder520/nova-tech-website"
-    },
-    {
-      id: 4,
-      title: "منصة عطاء للتبرع الإلكتروني (Ataa)",
-      category: "تطوير ويب",
-      description: "منصة تبرعات إلكترونية تفاعلية مصممة لبناء الثقة، تتضمن فلترة الحملات، محاكاة بوابة دفع (Visa/PayPal) من 3 خطوات، إيصالاً فورياً، وتحديثاً لحظياً للأرصدة.",
-      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      image: "/imgs/ataa.png",
-      link: "https://github.com/Shahd-coder520/ataa-donations" // أو استبدليه برابط Vercel اللايف
-    },
-  ];
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.7, ease: "easeOut" } 
-    }
-  };
+    fetchProjects();
+  }, []);
 
   return (
     <section id="portfolio" className="py-24 bg-[#030712] relative overflow-hidden font-sans" dir="rtl">
@@ -96,80 +73,102 @@ const Portfolio: React.FC = () => {
              viewport={{ once: true }}
              transition={{ delay: 0.2 }}
           >
-            <a href="#" className="hidden md:flex items-center gap-2 text-slate-300 hover:text-cyan-400 transition-colors group">
+            <a href="https://github.com/Shahd-coder520" target="_blank" rel="noopener noreferrer" className="hidden md:flex items-center gap-2 text-slate-300 hover:text-cyan-400 transition-colors group">
               مشاهدة كل الأعمال
               <svg className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             </a>
           </motion.div>
         </div>
 
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
-        >
-          {projects.map((project) => (
-            <motion.div 
-              key={project.id}
-              variants={cardVariants}
-              className="bg-[#0a0f1c]/50 backdrop-blur-sm border border-slate-800/80 rounded-3xl overflow-hidden group hover:border-slate-600 transition-all duration-500 flex flex-col"
-            >
-              {/* قسم الصورة المستبدل */}
-              <div className="relative h-64 w-full bg-slate-900 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10 opacity-60"></div>
-                
-                <Image 
-                  src={project.image} 
-                  alt={project.title}
-                  fill
-                  className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                />
-                
-                <div className="absolute top-4 right-4 z-20">
-                  <span className="px-4 py-1.5 bg-[#030712]/80 backdrop-blur-md border border-slate-700/50 text-cyan-300 text-xs font-medium rounded-full">
-                    {project.category}
-                  </span>
+        {/* حالة التحميل */}
+        {isLoading && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="bg-[#0a0f1c]/50 border border-slate-800/80 rounded-3xl overflow-hidden animate-pulse">
+                <div className="h-64 w-full bg-slate-800/70" />
+                <div className="p-8 space-y-4">
+                  <div className="h-6 bg-slate-800 rounded w-1/2" />
+                  <div className="h-4 bg-slate-800/60 rounded w-full" />
+                  <div className="h-4 bg-slate-800/60 rounded w-4/5" />
                 </div>
               </div>
+            ))}
+          </div>
+        )}
 
-              <div className="p-8 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors duration-300">
-                    {project.title}
-                  </h3>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                    {project.description}
-                  </p>
+        {/* حالة الخطأ */}
+        {!isLoading && error && (
+          <div className="bg-rose-950/30 border border-rose-800/50 text-rose-300 rounded-2xl p-6 text-center">
+            {error}
+          </div>
+        )}
+
+        {/* عرض المشاريع القادمة من Django API */}
+        {!isLoading && !error && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {projects.map((project, idx) => (
+              <motion.div 
+                key={project.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="bg-[#0a0f1c]/50 backdrop-blur-sm border border-slate-800/80 rounded-3xl overflow-hidden group hover:border-slate-600 transition-all duration-500 flex flex-col"
+              >
+                <div className="relative h-64 w-full bg-slate-900 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1c] to-transparent z-10 opacity-60"></div>
+                  
+                  <Image 
+                    src={project.image} 
+                    alt={project.title}
+                    fill
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  />
+                  
+                  <div className="absolute top-4 right-4 z-20">
+                    <span className="px-4 py-1.5 bg-[#030712]/80 backdrop-blur-md border border-slate-700/50 text-cyan-300 text-xs font-medium rounded-full">
+                      {project.category}
+                    </span>
+                  </div>
                 </div>
-                
-                <div>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.techStack.map((tech, index) => (
-                      <span key={index} className="text-xs font-medium text-slate-300 bg-slate-800/50 px-3 py-1 rounded-md border border-slate-700/30">
-                        {tech}
-                      </span>
-                    ))}
+
+                <div className="p-8 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                      {project.description}
+                    </p>
                   </div>
                   
-                  {/* زر عرض التفاصيل الأصلي مع إضافة target="_blank" */}
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-cyan-400 transition-colors">
-                    عرض التفاصيل
-                    <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+                  <div>
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.techStack.map((tech, index) => (
+                        <span key={index} className="text-xs font-medium text-slate-300 bg-slate-800/50 px-3 py-1 rounded-md border border-slate-700/30">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    
+                    <div className="flex items-center gap-6">
+                      <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-cyan-400 transition-colors">
+                        الكود المصدري
+                        <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                      </a>
 
-        <div className="mt-12 text-center md:hidden">
-           <a href="#" className="inline-flex items-center gap-2 text-slate-300 hover:text-cyan-400 transition-colors font-medium">
-              مشاهدة كل الأعمال
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-            </a>
-        </div>
+                      {project.live_link && (
+                        <a href={project.live_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                          معاينة مباشرة
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
 
       </div>
     </section>
